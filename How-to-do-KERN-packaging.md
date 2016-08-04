@@ -1,7 +1,7 @@
 Introduction
 ============
 
-For all these steps you need the git-buildpackage package installed.
+For all these steps you need the `git-buildpackage` package installed.
 
 
 Create a new KERN package
