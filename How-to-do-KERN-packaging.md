@@ -20,34 +20,55 @@ Create a new KERN package
 5. create the debian folder with content. Copy this from an other
    repo and modify or use `dh_make`.
 
-6. run `gbp build-package` and check if everything works. If not, fix.
-
 
 Update existing package
 =======================
+
+0. Make new release of your software or ask upstream to make release. If no
+   release ask if they do sane releases. This is a recurrent problem in science.
 
 1. `git clone https://github.com/kernsuite-debian/<package> && cd <package>`
 
 2. If the package has a watch file you can run `gbp import-orig --uscan`
 
-3. If no watch file, add a watch file. Otherwise download release tarball
-   and run `gbp import-orig path/to/<package>-<version>.tar.gz`
+3. If no watch file, add a watch file. Example:
+
+   https://github.com/kernsuite-debian/sourcery/blob/master/debian/watch
+
+   Documentation about watch file:
+
+   https://wiki.debian.org/debian/watch 
+
+   Otherwise download release tarball and run `gbp import-orig path/to/<package>-<version>.tar.gz`
 
 4. increment version number using `dch -i`
 
-5. check if package builds with `gbp build-package`
 
+Building the package
+====================
+
+1. check if package builds with `gbp build-package` or `dpkg-buildpackage` to
+   ignore the git stuff. Note that gbp doesn't build with uncommitted changes. 
+
+2. To make sure everything builds on launchpad you should build inside an
+   empty system to make sure the build dependencies are right. Your
+   system probably has all kind of stuff installed, so it is wise to do
+   it in a chroot. Debian has all kind of funky utilities for this, for example:
+
+   https://pbuilder.alioth.debian.org/
+
+3. check if package installs. Preferably in an empty system (or docker image).
 
 
 Uploading changes to github and launchpad
 =========================================
 
-7. If everything looks awesome run `gbp build-package --git-tag` to
+1. If everything looks awesome run `gbp build-package --git-tag` to
    tag this version.
 
-8. run `git push --all && git push --tags` to upload all your changes to github
+2. run `git push --all && git push --tags` to upload all your changes to github
 
-9. run `debuild -S -sa` for building a source package in the parent
+3. run `debuild -S -sa` for building a source package in the parent
 
-10. run `dput ppa:kernsuite/kern-dev ../<package_<version>_source.changes`
+4. run `dput ppa:kernsuite/kern-dev ../<package_<version>_source.changes`
     to upload package to the kernsuite dev repo.
