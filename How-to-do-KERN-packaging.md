@@ -56,12 +56,23 @@ Building the package
 1. check if package builds with `gbp build-package` or `dpkg-buildpackage` to
    ignore the git stuff. Note that gbp doesn't build with uncommitted changes. 
 
-2. To make sure everything builds on launchpad you should build inside an
+2. To make sure everything builds on launchpad you could build inside an
    empty system to make sure the build dependencies are right. Your
    system probably has all kind of stuff installed, so it is wise to do
    it in a chroot. Debian has all kind of funky utilities for this, for example:
 
    https://pbuilder.alioth.debian.org/
+
+   quick start:
+
+    * `pbuilder --create` to create a chroot
+    * `pdebuild` to build source package in chroot
+    * You probably need to add the kernsuite PPA as a dependency to your chroot
+      https://pbuilder.alioth.debian.org/#usingspecialaptsources
+
+    Note that you don't *have* to use the chroot, it is just to make sure
+    everything works. If changes are minimal al quick build test could be
+    enough.
 
 3. check if package installs. Preferably in an empty system (or docker image).
 
