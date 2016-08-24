@@ -45,9 +45,10 @@ Update existing package
    or whatever the platform is you are packaging for. The version number depends
    a bit on the package but rule of thumb is start with `<upstream_version>-1`,
    and then continue with `<upstream_version>-1kern1` of you made a mistake and
-   want to fix the package itself. Counting is reset to `<upstream_version>-1`
-   in case of upstream release. We do this do be as compatible as possible with
-   debian packages. Some of our package are or will be part of Debian at some point.
+   want to fix the package itself. `<upstream_version>-1kern2` after that, etc.
+   Counting is reset to `<upstream_version>-1` in case of upstream release. We do
+   this do be as compatible as possible with debian packages. Some of our package
+   are or will be part of Debian at some point.
 
 
 Building the package
