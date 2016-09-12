@@ -13,7 +13,7 @@ Create a new KERN package
    name as your package and run `git init` in it
 
 3. Download the released tarball for a package. make sure it is
-   named `<name>-version.tar.bz2` or gz or xz
+   named `<name>-<version>.tar.bz2` or `.gz` or `.xz`
 
 4. inside the new git repo run `gbp import-orig`
 
