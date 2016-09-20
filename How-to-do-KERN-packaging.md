@@ -15,7 +15,7 @@ Create a new KERN package
 3. Download the released tarball for a package. make sure it is
    named `<name>-<version>.tar.bz2` or `.gz` or `.xz`
 
-4. inside the new git repo run `gbp import-orig`
+4. inside the new git repo run `gbp import-orig path/to/<name>-<version>.tar.bz2`
 
 5. create the debian folder with content. Copy this from an other
    repo and modify or use `dh_make`.
