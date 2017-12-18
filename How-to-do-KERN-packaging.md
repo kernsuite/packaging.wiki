@@ -27,6 +27,12 @@ Update existing package
 0. Make new release of your software or ask upstream to make release. If no
    release ask if they do sane releases. This is a recurrent problem in science.
 
+0.1 If you are running Ubuntu Xenial you need to have at least
+    git-buildpackage 0.8.18 installed, otherwise `gbp dch` doesn't generate the
+    right signature (ignores `DEBEMAIL` and `DEBFULLNAME`).
+
+    https://github.com/kernsuite-debian/git-buildpackage
+
 1. `git clone https://github.com/kernsuite-debian/<package> && cd <package>`
 
 2. If the package has a watch file you can run `gbp import-orig --uscan`
@@ -48,7 +54,7 @@ Update existing package
    want to fix the package itself. `<upstream_version>-1kern2` after that, etc.
    Counting is reset to `<upstream_version>-1` in case of upstream release. We do
    this do be as compatible as possible with debian packages. Some of our package
-   are or will be part of Debian at some point.
+   are or will be part of Debian at some point. You can also try `gbp dch`.
 
 
 Building the package
