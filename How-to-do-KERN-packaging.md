@@ -5,9 +5,9 @@ For all these steps you need the `git-buildpackage` package installed.
 
 for reference, here you can find most related documentation:
 
-https://www.debian.org/doc/manuals/maint-guide/
-https://honk.sigxcpu.org/projects/git-buildpackage/manual-html/
-http://dep.debian.net/deps/dep14/
+ * https://www.debian.org/doc/manuals/maint-guide/
+ * https://honk.sigxcpu.org/projects/git-buildpackage/manual-html/
+ * http://dep.debian.net/deps/dep14/
 
 
 Create a new KERN package
