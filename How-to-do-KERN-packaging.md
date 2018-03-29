@@ -68,7 +68,7 @@ $ gbp import-orig ~/packaging/foobar_0.1.orig.tar.xz
 ```
 $ cd ~/packaging/foobar
 $ debmake -u 0.1 -z tar.xz
-
+```
 6. Now go into the package and update all the required files! If you don't know what to do it is time to start reading the [Debian maintainers guide](https://www.debian.org/doc/manuals/maint-guide/). 
 
 Update existing package
@@ -87,7 +87,8 @@ $ cd foobar
 $ gbp import-orig --uscan
 ```
 
-If there is no watch file and the upstream project does regular releases add a [watch file](https://wiki.debian.org/debian/watch). This makes updated the package much easier. If the upstream project doesn't publish releases there is currently no point in creating a watch file, the git checkout tarball needs to be created manually.
+   If there is no watch file and the upstream project does regular releases add a [watch file (https://wiki.debian.org/debian/watch). This makes updated the package much easier. If the upstream project doesn't publish releases there is currently no point in creating a watch file, the git checkout tarball needs to be created manually.
+
    **note**: If you are running Ubuntu Xenial you need to have at least
     git-buildpackage 0.8.18 installed, otherwise `gbp dch` doesn't generate the
     right signature (ignores `DEBEMAIL` and `DEBFULLNAME`). You can find a copy of the right version in the [kernsuite debian organisation](https://github.com/kernsuite-debian/git-buildpackage)
@@ -124,7 +125,7 @@ $ BUILDER=pbuilder gbp buildpackage \
              --configfile /packaging/kern/packaging/pbuilderrc "
 ```
 
-3. check if the package installs. Preferably in an empty system, virtual machine or docker image. 
+4. check if the package installs. Preferably in an empty system, virtual machine or docker image. 
 
 
 Uploading changes to github and launchpad
@@ -139,10 +140,10 @@ Uploading changes to github and launchpad
 ```
 $ gbp build-package --git-tag
 ```
-Note that you can also add the `--git-tag` flag to long `BUILDER=pbuilder` command above.
+   Note that you can also add the `--git-tag` flag to long `BUILDER=pbuilder` command above.
 
-2. run `git push --all && git push --tags` to upload all your changes to GitHub. If you don't have direct access to the repository, clone the packaging repository on Github, push to the clone and issue a pull request. You need to do 2 pull requests, one for the `master` branch and one for `upstream`.
+4. run `git push --all && git push --tags` to upload all your changes to GitHub. If you don't have direct access to the repository, clone the packaging repository on Github, push to the clone and issue a pull request. You need to do 2 pull requests, one for the `master` branch and one for `upstream`.
 
-3. run `gbp buildpackage -S -sa` for building a source package in the parent. It should generate a file that looks like `../foobar_0.2-1kern1_source.changes
+5. run `gbp buildpackage -S -sa` for building a source package in the parent. It should generate a file that looks like `../foobar_0.2-1kern1_source.changes
 
 4. run `dput ppa:kernsuite/kern-dev ./foobar_0.2-1kern1_source.changes` to upload the package to the Kern Suite dev repo. 
