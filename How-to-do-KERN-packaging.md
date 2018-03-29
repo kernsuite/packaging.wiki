@@ -11,11 +11,18 @@ for reference, here you can find most related documentation:
 Preparations
 ============
 
-1. Install `git-buildpackage`: `$ sudo apt install git-buildpackage`.
+1. Install `git-buildpackage`: 
+
+```
+$ sudo apt install git-buildpackage
+```
 
 2. Decide for which KERN version you want to make the package. You need access to a system running a version equal to the target KERN platform, for example Ubuntu 18.04 for KERN-4. If you don't have access to such a system you might want to try [pbuilder.](https://wiki.ubuntu.com/PbuilderHowto).
 
-3. You need a placeholder on your for all your packaging. For this tutorial I assume you build all your packages in `~/packaging`: `$ mkdir ~/packaging`.
+3. You need a placeholder on your for all your packaging. For this tutorial I assume you build all your packages in `~/packaging`: 
+```
+$ mkdir ~/packaging
+```
 
 
 Create a new KERN package
