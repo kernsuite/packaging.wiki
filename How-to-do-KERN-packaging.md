@@ -55,7 +55,7 @@ $ rm -rf psrchive/.git*
 $ tar Jcvf psrchive_2012.12+git20180308.tar.xz psrchive.   # where 20180308 is the date from the last commit.
 ```
 
-In this case, `2012.12` is the last versioned release of `psrchive`. If the upstream repository doesn't have any repeases yet the base version should be set to `0` (0+git20180308). The `+` sign is a Debian trick to append subversioning to the upstream versioning schema. using this method we are sure the Debian package manager will always update to the latest version of the package. Read more about Debian versioning in the [versioning section](https://www.debian.org/doc/manuals/maint-guide/first.en.html#namever) of the debian maintainers guide.
+    In this case, `2012.12` is the last versioned release of `psrchive`. If the upstream repository doesn't have any repeases yet the base version should be set to `0` (0+git20180308). The `+` sign is a Debian trick to append subversioning to the upstream versioning schema. using this method we are sure the Debian package manager will always update to the latest version of the package. Read more about Debian versioning in the [versioning section](https://www.debian.org/doc/manuals/maint-guide/first.en.html#namever) of the debian maintainers guide.
 
 4. import the original tarball into your new version repository:
 
@@ -93,7 +93,7 @@ $ gbp import-orig --uscan
     git-buildpackage 0.8.18 installed, otherwise `gbp dch` doesn't generate the
     right signature (ignores `DEBEMAIL` and `DEBFULLNAME`). You can find a copy of the right version in the [kernsuite debian organisation](https://github.com/kernsuite-debian/git-buildpackage)
 
-If you are in a rush you can also download the package manually and put it in your package folder as for example `~/packaging/foobar_0.2.orig.tar.xz`.
+    If you are in a rush you can also download the package manually and put it in your package folder as for example `~/packaging/foobar_0.2.orig.tar.xz`.
 
 4. increment version number using `gbp dch`. Make sure release is set to `xenial`, or whatever the platform is you are packaging for. The version number depends a bit on the package but the rule of thumb is start with `<upstream_version>-1kern1`,  and then continue with `<upstream_version>-1kern12 of you made a mistake and
    want to fix the package itself. `<upstream_version>-1kern2` after that, etc. Counting is reset to `<upstream_version>-1kern1` in case of an upstream release. We do this to be as compatible as possible with Debian packages. Some of our packages are or will be part of Debian at some point.
@@ -140,6 +140,7 @@ Uploading changes to github and launchpad
 ```
 $ gbp build-package --git-tag
 ```
+
    Note that you can also add the `--git-tag` flag to long `BUILDER=pbuilder` command above.
 
 4. run `git push --all && git push --tags` to upload all your changes to GitHub. If you don't have direct access to the repository, clone the packaging repository on Github, push to the clone and issue a pull request. You need to do 2 pull requests, one for the `master` branch and one for `upstream`.
