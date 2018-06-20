@@ -143,7 +143,7 @@ $ gbp build-package --git-tag
 
    Note that you can also add the `--git-tag` flag to long `BUILDER=pbuilder` command above.
 
-4. run `git push --all && git push --tags` to upload all your changes to GitHub. If you don't have direct access to the repository, clone the packaging repository on Github, push to the clone and issue a pull request. You need to do 2 pull requests, one for the `master` branch and one for `upstream`.
+4. run `git push --all --follow-tags` to upload all your changes to GitHub. If you don't have direct access to the repository, clone the packaging repository on Github, push to the clone and issue a pull request. You need to do 2 pull requests, one for the `master` branch and one for `upstream`.
 
 5. run `gbp buildpackage -S -sa` for building a source package in the parent. It should generate a file that looks like `../foobar_0.2-1kern1_source.changes
 
