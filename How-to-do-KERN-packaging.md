@@ -47,7 +47,7 @@ $ git init
 
 ```
 $ cd ~/packaging
-$ git clone https://git.code.sf.net/p/psrchive/code psrchive
+$ git clone --depth=1 https://git.code.sf.net/p/psrchive/code psrchive
 $ cd psrchive
 $ git log --date="format:%Y%m%d" --pretty="0.0~git%cd.%h"   # check the date of the last commit, write this down
 $ cd ..
