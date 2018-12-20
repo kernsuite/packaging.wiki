@@ -93,6 +93,8 @@ $ gbp import-orig --uscan
     git-buildpackage 0.8.18 installed, otherwise `gbp dch` doesn't generate the
     right signature (ignores `DEBEMAIL` and `DEBFULLNAME`). You can find a copy of the right version in the [kernsuite debian organisation](https://github.com/kernsuite-debian/git-buildpackage)
 
+   **note2**: To update repositories that don't do versioning but monitor a upstream git repository you need to have the `devscripts` package `>=2.18`. Ubuntu bionic comes with 2.17, so you need to build a package yourself from https://salsa.debian.org/debian/devscripts. I didn't upload it to the KERN archive since it is not a astronomy package and I dont want to override this kind of packages for everybody.
+
 If you are in a rush you can also download the package manually and put it in your package folder as for example `~/packaging/foobar_0.2.orig.tar.xz`.
 
 4. increment version number using `gbp dch`. Make sure release is set to `xenial`, or whatever the platform is you are packaging for. The version number depends a bit on the package but the rule of thumb is start with `<upstream_version>-1kern1`,  and then continue with `<upstream_version>-1kern12 of you made a mistake and
