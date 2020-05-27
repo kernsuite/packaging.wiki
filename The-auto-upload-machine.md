@@ -50,3 +50,23 @@ Copy the KERN public and secret key from your ultra-secure storage to the machin
 ```
 $ gpg --import *.key
 ```
+
+
+Create a ssh key pair:
+```
+$ ssh-key-gen
+```
+
+Now copy the key and paste it into [the deployment keys of the casacore data ](https://github.com/kernsuite-debian/casacore-data/settings/keys)repo. Don't forget to add write access:
+```
+cat ~/.ssh/id_rsa.pub 
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC8EI/x7nLFfsJZfbMdHJJEAXYiwi74AoFj/K/BKmFocb8iztfOQfKp5FVyw+EAj0GfUELp+jEX7vLrjfV0ybyWeutYiK+rcEgSRu74Sd2gHmmWLuY97J778qDBnkcullFg+pNrt2mewxW04lkejEHg7GWdjuT0RCnXPik2e1wwGV5l8Af70MCFyyzlZ9xBz8rs2kPaAKw/kFpveiOYkmVdYtDdHIN9WeqfOEAvGVMLYq8EQ2OgxtUeKApBcAXtRhDRVT9lO6TFzqKNSDlWxfUyNbfltYWaKjVQ8qmdNyhZKM8cdjXIZmzBwxdFJXmGw5ogXpXWl8wRsLpopIG5jru81hDvnPdF+VF9/3YOR2GvMnD2/Dx4tD0LHwtvCcK+bO/N9nyA7O1YpkqmZWAaYxcIrOOwOjWiKZiRiR0lINVnHMncf9ifdevuXMsM16D97FgwAr0Z8QyBTrltG1kVj23PnTAOGwVgiy98ftDcSEjV1ABOSGdiJXZlatDJd32ngiM= gijs@gijs-artica
+```
+
+Now you are all set! try out the update script in the casacore-data debian folder:
+```
+$ cd casacore-data
+$ debian/update
+```
+
+If everything is correctly setup up a shiny new casacore-data will be uploaded ot all kern archives.
