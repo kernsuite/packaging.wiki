@@ -29,7 +29,7 @@ $ cd /packaging
 Now pull in the casacore data repository:
 ```
 $ cd /packaging
-$ https://github.com/kernsuite-debian/casacore-data
+$ git clone https://github.com/kernsuite-debian/casacore-data
 $ cd /packaging/casacore-data
 ```
 
