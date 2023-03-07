@@ -50,10 +50,10 @@ cat ~/.ssh/id_rsa.pub
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC8EI/x7nLFfsJZfbMdHJJEAXYiwi74AoFj/K/BKmFocb8iztfOQfKp5FVyw+EAj0GfUELp+jEX7vLrjfV0ybyWeutYiK+rcEgSRu74Sd2gHmmWLuYfdgkDSDFSLKFPOSIEFSDFSDUOISUVVVvvvvBcAXtRhDRVT9lO6TFzqKNSDlWxfUyNbfltYWaKjVQ8qmdNyhZKM8cdjXIZmzBAHAHAHAHAHHAHAHAH5jru81hDvnPdF+VF9/3YOR2GvMnD2/Dx4tD0LHwtvCcK+bO/N9nyA7O1YpkqmZWAaYxcIrOOwOjWiKZiRiR0lINVnHMncf9ifdevuXMsM16D97FgwAr0Z8QyBTrltG1kVj23PnTAOGwVgiy98ftDcSEjV1ABOSGdiJXZlatDJd32ngiM= gijs@upload-machine
 ```
 
-Now you are all set! try out the update script in the casacore-data debian folder:
+Now you are all set! try out the update script in the `casacore-data` debian folder:
 ```
 $ cd casacore-data
 $ debian/update
 ```
 
-If everything is correctly setup up a shiny new casacore-data will be uploaded ot all kern archives.
+If everything is correctly setup up, a shiny new `casacore-data` will be uploaded to all kern archives.
